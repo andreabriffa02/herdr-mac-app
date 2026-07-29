@@ -75,6 +75,9 @@ set_or_add CFBundleName        Herdr
 set_or_add CFBundleDisplayName Herdr
 set_or_add CFBundleIdentifier  com.local.herdr
 
+"$PL" -c "Set :LSUIElement true"      "$INFO" 2>/dev/null || \
+"$PL" -c "Add :LSUIElement bool true" "$INFO"
+
 echo "==> Ad-hoc signing"
 touch "$APP_PATH" "$INFO" "$APP_PATH/Contents/Resources/applet.icns"
 codesign --force --deep --sign - "$APP_PATH" >/dev/null
