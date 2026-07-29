@@ -22,6 +22,26 @@ Compiled into `Herdr.app` with a custom icon.
 
 ## Install
 
+### One-liner (no git clone)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/andreabriffa02/herdr-mac-app/main/scripts/install-remote.sh | bash
+```
+
+Downloads only the AppleScript source and icon PNG, builds `Herdr.app` locally, and installs it into `~/Applications`.
+
+Environment overrides:
+
+```sh
+# System-wide install
+INSTALL_DIR=/Applications curl -fsSL https://raw.githubusercontent.com/andreabriffa02/herdr-mac-app/main/scripts/install-remote.sh | bash
+
+# Install from a specific branch/tag/commit
+REF=v1.0.0 curl -fsSL https://raw.githubusercontent.com/andreabriffa02/herdr-mac-app/main/scripts/install-remote.sh | bash
+```
+
+### From a local clone
+
 ```sh
 git clone https://github.com/andreabriffa02/herdr-mac-app.git
 cd herdr-mac-app
@@ -63,7 +83,8 @@ make uninstall
 │   └── Herdr.applescript     # the AppleScript that runs `herdr`
 ├── scripts/
 │   ├── build.sh              # compile + icon + Info.plist + ad-hoc sign
-│   └── install.sh            # build, then copy into ~/Applications
+│   ├── install.sh            # build, then copy into ~/Applications (local checkout)
+│   └── install-remote.sh     # standalone curl|bash installer (no clone needed)
 ├── Makefile
 ├── .gitignore
 └── README.md
